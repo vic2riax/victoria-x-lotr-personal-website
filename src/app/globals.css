@@ -1,0 +1,7 @@
+/* Styles here apply to every page of the site. */
+
+html,
+body {
+  margin: 0;
+  background: #ecd096; /* the color of the map's parchment */
+}

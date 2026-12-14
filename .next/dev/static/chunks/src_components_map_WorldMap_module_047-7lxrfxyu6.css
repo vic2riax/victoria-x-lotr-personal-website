@@ -1,0 +1,124 @@
+/* [project]/src/components/map/WorldMap.module.css [app-client] (css) */
+.WorldMap-module__TTFdmG__stage {
+  place-items: center;
+  min-height: 100dvh;
+  display: grid;
+  overflow: hidden;
+}
+
+.WorldMap-module__TTFdmG__map {
+  aspect-ratio: 1674 / 940;
+  width: min(100vw, 178.085dvh);
+  position: relative;
+}
+
+.WorldMap-module__TTFdmG__title {
+  z-index: 2;
+  clip-path: inset(0 100% 0 0);
+  width: 22.64%;
+  position: absolute;
+  top: 7%;
+  left: 5%;
+}
+
+.WorldMap-module__TTFdmG__writing {
+  animation: 1.8s ease-in-out .4s forwards WorldMap-module__TTFdmG__write;
+}
+
+@keyframes WorldMap-module__TTFdmG__write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.WorldMap-module__TTFdmG__mapLayer {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.WorldMap-module__TTFdmG__materialize {
+  animation: 2.4s ease-in-out forwards WorldMap-module__TTFdmG__materialize;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, #0000 100%);
+  mask-image: radial-gradient(closest-side, #000 60%, #0000 100%);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.WorldMap-module__TTFdmG__ready {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes WorldMap-module__TTFdmG__materialize {
+  0% {
+    opacity: 0;
+    -webkit-mask-size: 0% 0%;
+    mask-size: 0% 0%;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-mask-size: 250% 250%;
+    mask-size: 250% 250%;
+  }
+}
+
+.WorldMap-module__TTFdmG__trail {
+  pointer-events: none;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.WorldMap-module__TTFdmG__label {
+  z-index: 3;
+  position: absolute;
+}
+
+.WorldMap-module__TTFdmG__labelImage {
+  width: 100%;
+  height: auto;
+  transition: transform .25s, filter .25s;
+  display: block;
+}
+
+.WorldMap-module__TTFdmG__label:hover .WorldMap-module__TTFdmG__labelImage {
+  filter: drop-shadow(0 0 6px #8c5f2880);
+  transform: scale(1.08);
+}
+
+.WorldMap-module__TTFdmG__label:active .WorldMap-module__TTFdmG__labelImage {
+  transform: scale(.97);
+}
+
+.WorldMap-module__TTFdmG__label:focus-visible {
+  outline-offset: 5px;
+  outline: 2px solid #8d4435;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .WorldMap-module__TTFdmG__writing, .WorldMap-module__TTFdmG__materialize {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+
+  .WorldMap-module__TTFdmG__labelImage {
+    transition: none;
+  }
+}
+
+/*# sourceMappingURL=src_components_map_WorldMap_module_047-7lxrfxyu6.css.map*/

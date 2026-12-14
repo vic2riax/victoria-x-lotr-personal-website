@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["file:///Users/victoriaxie/Documents/CodingProjects/victoria-website/src/app/globals.css"],"sourcesContent":["/* Styles here apply to every page of the site. */\n\nhtml,\nbody {\n  margin: 0;\n  background: #ecd096; /* the color of the map's parchment */\n}"],"names":[],"mappings":"AAEA"}}]
+}

@@ -1,0 +1,114 @@
+.stage {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.map {
+  position: relative;
+  width: min(100vw, calc(100dvh * 1674 / 940));
+  aspect-ratio: 1674 / 940;
+}
+
+.title {
+  position: absolute;
+  top: 7%;
+  left: 5%;
+  width: 22.64%;
+  z-index: 2;
+  clip-path: inset(0 100% 0 0);
+}
+
+.writing {
+  animation: write 1.8s ease-in-out 0.4s forwards;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.materialize {
+  mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent 100%);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  animation: materialize 2.4s ease-in-out forwards;
+}
+
+.ready {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@keyframes materialize {
+  0% {
+    opacity: 0;
+    mask-size: 0% 0%;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    mask-size: 250% 250%;
+  }
+}
+
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.label {
+  position: absolute;
+  z-index: 3;
+}
+
+.labelImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.label:hover .labelImage {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 6px rgba(140, 95, 40, 0.5));
+}
+
+.label:active .labelImage {
+  transform: scale(0.97);
+}
+
+.label:focus-visible {
+  outline: 2px solid #8d4435;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing,
+  .materialize {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+
+  .labelImage {
+    transition: none;
+  }
+}
