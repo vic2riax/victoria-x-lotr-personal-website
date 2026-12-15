@@ -1,0 +1,83 @@
+/* [project]/src/app/ate/page.module.css [app-client] (css) */
+.page-module__4754vq__page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.page-module__4754vq__back {
+  color: #8d4435;
+  font-size: .95rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.page-module__4754vq__back:hover {
+  text-decoration: underline;
+}
+
+.page-module__4754vq__back:focus-visible {
+  outline-offset: 4px;
+  outline: 2px solid #8d4435;
+}
+
+.page-module__4754vq__heading {
+  text-align: center;
+  margin: 28px 0 32px;
+}
+
+.page-module__4754vq__headingImage {
+  width: clamp(139px, 18vw, 210px);
+  height: auto;
+}
+
+.page-module__4754vq__gallery {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.page-module__4754vq__tile {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 4px #50321426;
+}
+
+.page-module__4754vq__photo {
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.page-module__4754vq__tile:hover .page-module__4754vq__photo {
+  transform: scale(1.04);
+}
+
+@media (max-width: 1000px) {
+  .page-module__4754vq__gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .page-module__4754vq__page {
+    padding: 24px 14px 48px;
+  }
+
+  .page-module__4754vq__gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-module__4754vq__photo {
+    transition: none;
+  }
+}
+
+/*# sourceMappingURL=src_app_ate_page_module_0x8t5bn3_tyt9.css.map*/

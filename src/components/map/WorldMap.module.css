@@ -101,6 +101,74 @@
   outline-offset: 5px;
 }
 
+/* A small preview of a page, shown above its label while hovered. */
+.preview {
+  display: none;
+}
+
+@media (hover: hover) {
+  .preview {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    right: 0;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #fbf8f4;
+    border: 1px solid rgba(141, 68, 53, 0.25);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(80, 50, 20, 0.18);
+    opacity: 0;
+    transform: translateY(6px);
+    /* Hidden previews must not catch the pointer, or they open by themselves. */
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  /* Covers the gap under the card so the pointer can move up onto it. */
+  .preview::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 12px;
+  }
+
+  .label:hover .preview,
+  .label:focus-visible .preview {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.previewHeading {
+  width: 70px;
+  height: auto;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+
+.previewThumb {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.previewThumb img {
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .writing,
   .materialize {
@@ -108,7 +176,8 @@
     animation-delay: 0s;
   }
 
-  .labelImage {
+  .labelImage,
+  .preview {
     transition: none;
   }
 }

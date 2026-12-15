@@ -1,0 +1,81 @@
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.back {
+  display: inline-block;
+  color: #8d4435;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.back:focus-visible {
+  outline: 2px solid #8d4435;
+  outline-offset: 4px;
+}
+
+.heading {
+  margin: 28px 0 32px;
+  text-align: center;
+}
+
+/* ate.png is 139px wide, so it is kept close to that size to stay crisp. */
+.headingImage {
+  width: clamp(139px, 18vw, 210px);
+  height: auto;
+}
+
+.gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(80, 50, 20, 0.15);
+}
+
+.photo {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.tile:hover .photo {
+  transform: scale(1.04);
+}
+
+@media (max-width: 1000px) {
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 24px 14px 48px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}

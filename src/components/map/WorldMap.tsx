@@ -6,7 +6,12 @@ import Link from "next/link";
 import { mapLabels } from "@/data/mapLabels";
 import styles from "./WorldMap.module.css";
 
-export default function WorldMap() {
+type WorldMapProps = {
+  /** Thumbnails to show in a hover preview, keyed by map label id (e.g. "ate"). */
+  previews?: Record<string, string[]>;
+};
+
+export default function WorldMap({ previews = {} }: WorldMapProps) {
   const [hasMounted, setHasMounted] = useState(false);
   const [titleWritten, setTitleWritten] = useState(false);
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -53,20 +58,37 @@ export default function WorldMap() {
 
           <img src="/images/map/dotted-trail.png" alt="" className={styles.trail} />
 
-          {mapLabels.map((label) => (
-            <Link
-              key={label.id}
-              href={label.href}
-              className={styles.label}
-              style={{
-                top: `${label.top}%`,
-                left: `${label.left}%`,
-                width: `${label.width}%`,
-              }}
-            >
-              <img src={label.src} alt={label.alt} className={styles.labelImage} />
-            </Link>
-          ))}
+          {mapLabels.map((label) => {
+            const thumbnails = previews[label.id];
+
+            return (
+              <Link
+                key={label.id}
+                href={label.href}
+                className={styles.label}
+                style={{
+                  top: `${label.top}%`,
+                  left: `${label.left}%`,
+                  width: `${label.width}%`,
+                }}
+              >
+                <img src={label.src} alt={label.alt} className={styles.labelImage} />
+
+                {thumbnails && thumbnails.length > 0 && (
+                  <span className={styles.preview} aria-hidden="true">
+                    <img src={label.src} alt="" className={styles.previewHeading} />
+                    <span className={styles.previewGrid}>
+                      {thumbnails.map((src) => (
+                        <span key={src} className={styles.previewThumb}>
+                          <Image src={src} alt="" fill sizes="80px" />
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                )}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>

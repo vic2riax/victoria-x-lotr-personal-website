@@ -18,7 +18,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$
 ;
 ;
 ;
-function WorldMap() {
+function WorldMap({ previews = {} }) {
     const [hasMounted, setHasMounted] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [titleWritten, setTitleWritten] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [mapLoaded, setMapLoaded] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -50,7 +50,7 @@ function WorldMap() {
                     onAnimationEnd: ()=>setTitleWritten(true)
                 }, void 0, false, {
                     fileName: "[project]/src/components/map/WorldMap.tsx",
-                    lineNumber: 37,
+                    lineNumber: 42,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -66,7 +66,7 @@ function WorldMap() {
                             onLoad: ()=>setMapLoaded(true)
                         }, void 0, false, {
                             fileName: "[project]/src/components/map/WorldMap.tsx",
-                            lineNumber: 45,
+                            lineNumber: 50,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -75,10 +75,12 @@ function WorldMap() {
                             className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].trail
                         }, void 0, false, {
                             fileName: "[project]/src/components/map/WorldMap.tsx",
-                            lineNumber: 54,
+                            lineNumber: 59,
                             columnNumber: 11
                         }, this),
-                        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$mapLabels$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["mapLabels"].map((label)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
+                        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$mapLabels$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["mapLabels"].map((label)=>{
+                            const thumbnails = previews[label.id];
+                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
                                 href: label.href,
                                 className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].label,
                                 style: {
@@ -86,35 +88,81 @@ function WorldMap() {
                                     left: `${label.left}%`,
                                     width: `${label.width}%`
                                 },
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                    src: label.src,
-                                    alt: label.alt,
-                                    className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].labelImage
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/map/WorldMap.tsx",
-                                    lineNumber: 67,
-                                    columnNumber: 15
-                                }, this)
-                            }, label.id, false, {
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                        src: label.src,
+                                        alt: label.alt,
+                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].labelImage
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/map/WorldMap.tsx",
+                                        lineNumber: 75,
+                                        columnNumber: 17
+                                    }, this),
+                                    thumbnails && thumbnails.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].preview,
+                                        "aria-hidden": "true",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                src: label.src,
+                                                alt: "",
+                                                className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].previewHeading
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/map/WorldMap.tsx",
+                                                lineNumber: 79,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].previewGrid,
+                                                children: thumbnails.map((src)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$map$2f$WorldMap$2e$module$2e$css__$5b$app$2d$ssr$5d$__$28$css__module$29$__["default"].previewThumb,
+                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$image$2d$component$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__Image__as__default$3e$__["default"], {
+                                                            src: src,
+                                                            alt: "",
+                                                            fill: true,
+                                                            sizes: "80px"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/components/map/WorldMap.tsx",
+                                                            lineNumber: 83,
+                                                            columnNumber: 27
+                                                        }, this)
+                                                    }, src, false, {
+                                                        fileName: "[project]/src/components/map/WorldMap.tsx",
+                                                        lineNumber: 82,
+                                                        columnNumber: 25
+                                                    }, this))
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/map/WorldMap.tsx",
+                                                lineNumber: 80,
+                                                columnNumber: 21
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/map/WorldMap.tsx",
+                                        lineNumber: 78,
+                                        columnNumber: 19
+                                    }, this)
+                                ]
+                            }, label.id, true, {
                                 fileName: "[project]/src/components/map/WorldMap.tsx",
-                                lineNumber: 57,
-                                columnNumber: 13
-                            }, this))
+                                lineNumber: 65,
+                                columnNumber: 15
+                            }, this);
+                        })
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/map/WorldMap.tsx",
-                    lineNumber: 44,
+                    lineNumber: 49,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/map/WorldMap.tsx",
-            lineNumber: 36,
+            lineNumber: 41,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/map/WorldMap.tsx",
-        lineNumber: 35,
+        lineNumber: 40,
         columnNumber: 5
     }, this);
 }
@@ -189,6 +237,10 @@ __turbopack_context__.v({
   "map": "WorldMap-module__TTFdmG__map",
   "mapLayer": "WorldMap-module__TTFdmG__mapLayer",
   "materialize": "WorldMap-module__TTFdmG__materialize",
+  "preview": "WorldMap-module__TTFdmG__preview",
+  "previewGrid": "WorldMap-module__TTFdmG__previewGrid",
+  "previewHeading": "WorldMap-module__TTFdmG__previewHeading",
+  "previewThumb": "WorldMap-module__TTFdmG__previewThumb",
   "ready": "WorldMap-module__TTFdmG__ready",
   "stage": "WorldMap-module__TTFdmG__stage",
   "title": "WorldMap-module__TTFdmG__title",
