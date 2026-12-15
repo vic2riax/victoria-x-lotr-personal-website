@@ -5,3 +5,18 @@ body {
   margin: 0;
   background: #ecd096; /* the color of the map's parchment */
 }
+
+/* The One Ring cursor, on every element of every page. */
+* {
+  cursor: url("/cursors/ring.png") 16 16, auto;
+  cursor: -webkit-image-set(url("/cursors/ring.png") 1x, url("/cursors/ring-2x.png") 2x) 16 16, auto;
+  cursor: image-set(url("/cursors/ring.png") 1x, url("/cursors/ring-2x.png") 2x) 16 16, auto;
+}
+
+/* The ring glows over anything clickable. */
+a,
+button {
+  cursor: url("/cursors/ring-glow.png") 16 16, pointer;
+  cursor: -webkit-image-set(url("/cursors/ring-glow.png") 1x, url("/cursors/ring-glow-2x.png") 2x) 16 16, pointer;
+  cursor: image-set(url("/cursors/ring-glow.png") 1x, url("/cursors/ring-glow-2x.png") 2x) 16 16, pointer;
+}

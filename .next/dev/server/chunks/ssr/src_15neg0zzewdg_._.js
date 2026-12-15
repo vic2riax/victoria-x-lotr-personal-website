@@ -131,8 +131,8 @@ const mapLabels = [
         href: "/about",
         src: "/images/map/victoria.png",
         alt: "Victoria Xie",
-        top: 67,
-        left: 10.5,
+        top: 69,
+        left: 11,
         width: 12.31
     },
     {
@@ -140,8 +140,8 @@ const mapLabels = [
         href: "/about",
         src: "/images/map/mapabout.png",
         alt: "A map about me...",
-        top: 72,
-        left: 12.5,
+        top: 73.2,
+        left: 12.93,
         width: 8.42
     },
     {
